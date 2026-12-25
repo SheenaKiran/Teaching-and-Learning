@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Sheena N. Kiran | Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <a class="logo" href="#courses" aria-label="Dr. Sheena N. Kiran's Learning Hub home">Dr. Sheena N. Kiran <span>Learning Hub</span></a>
+    <nav aria-label="Main">
+      <button data-view="courses" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span>Learning Hub</button>
+      <button data-view="theory"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/></svg></span>Theory courses<span class="nav-count" id="theoryCount">0</span></button>
+      <button data-view="lab"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.3 8.2A2.5 2.5 0 0 0 6.8 21h10.4a2.5 2.5 0 0 0 2.1-3.8L14 9V3"/><path d="M8 15h8"/></svg></span>Lab courses<span class="nav-count" id="labCount">0</span></button>
+      <a href="https://sheenakiran.github.io/Resume/" target="_blank" rel="noopener noreferrer"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>My profile</a>
+    </nav>
+    <div class="me" id="sideLearner" hidden><div class="avatar" id="sideAvatar"></div><span id="sideName"></span></div>
+  </aside>
+
+  <main>
+    <!-- COURSES -->
+    <section id="view-courses">
+      <div class="welcome">
+        <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1 id="hello">Welcome to the Learning Hub</h1>
+        <p class="sub" id="viewIntro">Access your theory and lab courses from one place.</p></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="sCount">0</b><span>Total courses</span></div>
+        <div class="stat"><b id="sLabCount">0</b><span>Lab courses</span></div>
+        <div class="stat"><b id="sTheoryCount">0</b><span>Theory courses</span></div>
+      </div>
+
+      <div class="section-title"><div><p class="eyebrow" id="sectionEyebrow">YOUR CLASSROOM</p><h2 id="sectionTitle">All courses</h2></div>
+        <label class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search courses" aria-label="Search courses"></label>
+      </div>
+      <div id="grid"></div>
+      <div class="empty" id="none" hidden>No course matches your search.</div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" hidden>
+      <h1>My profile</h1>
+      <p class="sub">Your details are saved in this browser only.</p>
+      <form id="pform">
+        <div class="profile-heading">
+          <div class="avatar avatar-large" id="bigAvatar">?</div>
+          <div><b id="pName">Your profile</b><div class="tag" id="pEmail">Add your details below</div></div>
+        </div>
+        <label>Full name<input id="fName" autocomplete="name"></label>
+        <label>Email<input id="fEmail" type="email" autocomplete="email"></label>
+        <label>Learning goal<textarea id="fGoal" rows="3"></textarea></label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Save profile</button>
+          <button class="btn ghost" type="button" id="reset">Reset progress</button>
+          <span class="saved" id="saved" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="courses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

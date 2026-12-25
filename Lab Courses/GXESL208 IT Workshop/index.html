@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GXESL208 IT Workshop Lab</title>
+<meta name="claude:search" content="A learning platform for the KTU B.Tech IT Workshop lab (GXESL208). Browse 15 experiments on hardware, Linux, networking, shell scripting, web development, LaTeX and Git, take pre-lab quizzes, keep record notes and track CIE and ESE marks. Similar to an LMS course tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <a class="brand" href="../../index.html" aria-label="Return to the Learning Hub">
+  <span class="brand-mark">IT</span>
+  <span class="brand-copy"><b>Workshop Lab</b><small>GXESL208 · Semester 2</small></span>
+ </a>
+ <div class="sidebar-progress">
+  <div class="progress-label"><span>Course progress</span><b id="pt"></b></div>
+  <div class="bar"><i id="pb"></i></div>
+ </div>
+ <nav class="course-nav" aria-label="Course navigation">
+  <p class="nav-heading">COURSE</p>
+  <button class="nl" data-go="home"><span class="nav-symbol">⌂</span>Overview</button>
+  <button class="nl" data-go="marks"><span class="nav-symbol">↗</span>Marks &amp; assessment</button>
+  <a class="nl" href="IT-Workshop-Syllabus-2024.pdf" target="_blank" rel="noopener"><span class="nav-symbol">▤</span>Course syllabus</a>
+  <p class="nav-heading experiments-heading">EXPERIMENTS <span>15</span></p>
+  <label class="menu-search">
+   <span class="sr-only">Search experiments</span>
+   <input id="expSearch" type="search" placeholder="Find an experiment..." autocomplete="off">
+   <kbd>/</kbd>
+  </label>
+  <p class="search-empty" id="searchEmpty" hidden>No experiments match.</p>
+  <div id="list"></div>
+ </nav>
+ <div class="sidebar-footer">
+  <a class="hub-link" href="../../index.html"><span class="nav-symbol">←</span>Return to Learning Hub</a>
+  <button class="theme-toggle" id="th" type="button"><span class="nav-symbol">◐</span>Switch appearance</button>
+ </div>
+</aside>
+<main id="main"></main>
+</div>
+<script src="data.js"></script>
+<script src="state.js"></script>
+<script src="quiz.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

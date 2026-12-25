@@ -1,37 +1,58 @@
 var MODS=["Tools","Hardware","Operating systems and Linux","Networking","Shell scripting","Web development"];
 var E=[
-{m:0,co:4,t:"LaTeX: equations, figures, tables, lists and references",aim:"Create a LaTeX report with equations, figures, tables, numbered and bulleted lists, citations and a reference list.",
- steps:["Open Overleaf or a local TeX editor and create a document with the article class.","Load graphicx to insert images and booktabs to format tables. Put an image named figure.png in the same folder as the .tex file.","Add inline math between dollar signs and a numbered equation environment; use labels and references to point to equations, figures and tables.","Use the enumerate environment for numbered points and itemize for bullet points; section commands such as section are numbered automatically.","Create a figure with includegraphics, caption and label. Add a table with tabular, caption and label.","Create references.bib beside the .tex file, add each source as a BibTeX entry, and cite its key with cite.","For a local build, run pdflatex report.tex, bibtex report, then pdflatex report.tex twice. Overleaf runs these steps when you recompile."],
+{m:0,co:4,t:"LaTeX: sections, formatting, lists, figures, tables and references",aim:"Create a section-wise LaTeX report with formatted text, numbered and bulleted lists, figures, tables, equations, citations and a reference list.",
+ steps:["Open Overleaf or a local TeX editor and create a report.tex document using the article class.","Load graphicx for images, booktabs for tables, and xcolor for colored text. Keep figure.png and references.bib in the same project folder as report.tex.","Organize content with section and subsection commands. Use textbf for bold, textit for italics, underline for underlining, and textcolor from xcolor to color text.","Create a numbered list with the enumerate environment and a bulleted list with itemize; put each list entry inside an item command.","Write inline math between dollar signs and a displayed equation inside the equation environment. Add labels and refer to them with ref.","Add a figure with includegraphics, caption and label, then add a table using tabular, caption and label. Refer to both in the report.","Cite the lamport1994 entry from references.bib with cite. Use bibliographystyle and bibliography to generate the references section.","For a local build, run pdflatex report.tex, bibtex report, then pdflatex report.tex twice. Overleaf runs these steps when you recompile."],
  code:String.raw`\documentclass{article}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{xcolor}
 \title{Lab Report}
 \author{Your Name}
 \begin{document}
 \maketitle
 
 \section{Introduction}
+This report demonstrates common LaTeX features. As explained by
+\cite{lamport1994}, a document can be organized into clear sections.
+
+\section{Text formatting}
+This is \textbf{bold}, \textit{italic}, and \underline{underlined} text.
+Use \textcolor{blue}{blue text} to apply color.
+
+\section{Lists}
+Use an enumerate environment for a numbered list:
+\begin{enumerate}
+  \item Plan the report
+  \item Add and format the content
+\end{enumerate}
+Use itemize for a bulleted list:
+\begin{itemize}
+  \item Include figures and tables
+  \item Cite sources
+\end{itemize}
+
+\section{Equations}
 An inline equation is $E = mc^2$. Equation~\ref{eq:energy} shows
-the same relation in a numbered display.
+the same relation as a numbered display.
 \begin{equation}
   E = mc^2
   \label{eq:energy}
 \end{equation}
 
-\section{Figure}
+\section{Figures}
 Place the image file figure.png next to this .tex file.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.6\linewidth]{figure.png}
-  \caption{Example figure}
+  \caption{Example figure included in the report}
   \label{fig:example}
 \end{figure}
 See Figure~\ref{fig:example}.
 
-\section{Table}
+\section{Tables}
 \begin{table}[htbp]
   \centering
-  \caption{Example measurements}
+  \caption{Example measurements recorded during the experiment}
   \label{tab:measurements}
   \begin{tabular}{lc}
     \toprule
@@ -44,23 +65,12 @@ See Figure~\ref{fig:example}.
 \end{table}
 See Table~\ref{tab:measurements}.
 
-\section{Lists}
-Sections are numbered automatically.
-\begin{enumerate}
-  \item First numbered point
-  \item Second numbered point
-\end{enumerate}
-\begin{itemize}
-  \item First bullet point
-  \item Second bullet point
-\end{itemize}
-
-\section{Citation}
-Use \cite{lamport1994} to cite a source in the text.
+\section{Citations}
+The citation \cite{lamport1994} refers to the source listed below.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}`,
- output:"Expected result:\nA compiled PDF with inline and numbered equations, a captioned image, a formatted table, a citation and generated references, plus automatically numbered sections and a numbered list and bulleted list. Add figure.png and references.bib beside report.tex before compiling.",
+ output:"Expected result:\nA compiled, section-wise report with bold, italic, underlined and blue text; numbered and bulleted lists; inline and numbered equations; a captioned figure and table with cross-references; an in-text citation; and a generated references section. Add figure.png and references.bib beside report.tex before compiling.",
  vivaMcq:[
   ["Which command loads the package used to insert images?",["\\usepackage{graphicx}","\\usepackage{images}","\\include{graphicx}","\\loadgraphics"],0],
   ["Which command produces the document title from the preamble?",["\\maketitle","\\titlepage","\\printtitle","\\starttitle"],0],
@@ -77,7 +87,12 @@ Use \cite{lamport1994} to cite a source in the text.
   ["Which environment creates a bulleted list?",["itemize","enumerate","equation","table"],0],
   ["What file extension is used for a BibTeX database?",[".bib",".tex",".pdf",".sty"],0],
   ["Which command includes a BibTeX database in a document?",["\\bibliography{references}","\\cite{references}","\\includegraphics{references}","\\bibitem{references}"],0],
-  ["Which command selects the bibliography style?",["\\bibliographystyle{plain}","\\label{plain}","\\style{plain}","\\documentclass{plain}"],0]
+  ["Which command selects the bibliography style?",["\\bibliographystyle{plain}","\\label{plain}","\\style{plain}","\\documentclass{plain}"],0],
+  ["Which command makes text bold?",["\\textbf{...}","\\textit{...}","\\underline{...}","\\textcolor{...}{...}"],0],
+  ["Which command makes text italic?",["\\textit{...}","\\textbf{...}","\\underline{...}","\\section{...}"],0],
+  ["Which command underlines text?",["\\underline{...}","\\textbf{...}","\\emph{...}","\\caption{...}"],0],
+  ["How do you color text blue in LaTeX?",["Load xcolor and use \\textcolor{blue}{text}","Use \\blue{text} without a package","Load graphicx and use \\includegraphics","Use \\colorimage{text}"],0],
+  ["Which command creates a subsection?",["\\subsection{...}","\\sublist{...}","\\begin{subsection}","\\paragraphlist{...}"],0]
  ],
  vivaShort:[
   ["What is the LaTeX preamble?","The section before \\begin{document} where the document class and packages are configured."],
@@ -87,7 +102,12 @@ Use \cite{lamport1994} to cite a source in the text.
   ["How do you cite a source and list its details?","Add a bibliography key, cite it with \\cite{key}, and define its details in the bibliography."],
   ["Why compile a LaTeX document twice when it has citations or cross-references?","The first compilation records reference information; a later compilation resolves the citation and reference numbers."],
   ["How do you create a numbered list and a bulleted list?","Use enumerate for numbered items and itemize for bullet points; put each point in an \\item command."],
-  ["How does a .bib file work with a LaTeX document?","Store BibTeX entries in the .bib file, cite an entry by its key, then use bibliography style and bibliography commands to generate the reference list."]
+  ["How does a .bib file work with a LaTeX document?","Store BibTeX entries in the .bib file, cite an entry by its key, then use bibliography style and bibliography commands to generate the reference list."],
+  ["How do you organize content into sections and subsections?","Use commands such as \\section{Introduction} and \\subsection{Background}; LaTeX formats and numbers them."],
+  ["How do you make text bold, italic, underlined, and colored?","Use \\textbf{text}, \\textit{text}, and \\underline{text}. Load xcolor and use \\textcolor{blue}{text} for colored text."],
+  ["How do you create and cross-reference a numbered equation?","Put the equation in an equation environment, add a \\label, then refer to it in the text with \\ref."],
+  ["What is the difference between enumerate and itemize?","The enumerate environment creates a numbered list; itemize creates a bulleted list. Each entry uses \\item."],
+  ["How do you add an image and refer to it in the report?","Load graphicx, insert the file with \\includegraphics inside a figure environment, add a caption and label, then refer to it with \\ref."]
  ]},
 {m:0,co:4,t:"Development environments",aim:"Set up and use a code editor effectively.",
  steps:["Install VS Code, then Sublime Text and Atom for comparison.","Add extensions (Live Server, a Python or C/C++ pack).","Learn the command palette, multi-cursor editing and the integrated terminal.","Open one project folder in each editor and compare features."],

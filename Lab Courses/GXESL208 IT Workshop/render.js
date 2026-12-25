@@ -15,6 +15,15 @@ function githubCode(s){
 }
 var $=function(i){return document.getElementById(i)};
 function count(){return Object.keys(S.done).filter(function(k){return S.done[k]}).length}
+function isExperimentUnlocked(i){
+ if(i<0||i>=E.length)return false;
+ for(var j=0;j<i;j++)if(!S.done[j])return false;
+ return true
+}
+function nextExperimentIndex(){
+ for(var i=0;i<E.length;i++)if(!S.done[i])return i;
+ return -1
+}
 function randomVivaSet(x){
  var order=x.vivaMcq.map(function(_,i){return i});
  for(var i=order.length-1;i>0;i--){
@@ -32,7 +41,7 @@ function filterExperiments(){
    link.hidden=!show;if(show)matches++
   });
   group.hidden=matches===0;
-  if(q&&matches)group.open=true;
+  if(q&&matches&&!group.classList.contains("locked"))group.open=true;
   visible+=matches
  });
  $("searchEmpty").hidden=visible>0||!q
@@ -43,9 +52,10 @@ function nav(){
   var ids=[];E.forEach(function(x,i){if(x.m===m)ids.push(i)});
   if(!ids.length)return;
   var complete=ids.filter(function(i){return S.done[i]}).length;
-  h+='<details class="module-menu"'+(ids.indexOf(active)!==-1?' open':'')+'><summary><span class="module-index">'+(m+1<10?'0':'')+(m+1)+'</span><span class="module-name">'+esc(name)+'<small>'+ids.length+' experiments</small></span><span class="module-count">'+complete+'/'+ids.length+'</span></summary><div class="module-items">';
+  var locked=!isExperimentUnlocked(ids[0]);
+  h+='<details class="module-menu'+(locked?' locked':'')+'"'+(ids.indexOf(active)!==-1?' open':'')+'><summary'+(locked?' aria-disabled="true" tabindex="-1"':'')+'><span class="module-index">'+(m+1<10?'0':'')+(m+1)+'</span><span class="module-name">'+esc(name)+'<small>'+ids.length+' experiments</small></span><span class="module-count">'+complete+'/'+ids.length+'</span></summary><div class="module-items">';
   ids.forEach(function(i){var x=E[i],n=i+1;
-   h+='<button class="nl experiment-link" data-go="exp-'+n+'"><span class="experiment-number">'+(n<10?'0':'')+n+'</span><span class="experiment-title">'+esc(x.t)+'</span><span class="dot'+(S.done[i]?' d':'')+'">'+(S.done[i]?'✓':'')+'</span></button>'
+   h+='<button class="nl experiment-link" data-go="exp-'+n+'"'+(isExperimentUnlocked(i)?'':' disabled title="Complete previous experiments to unlock"')+'><span class="experiment-number">'+(n<10?'0':'')+n+'</span><span class="experiment-title">'+esc(x.t)+'</span><span class="dot'+(S.done[i]?' d':'')+'">'+(S.done[i]?'✓':'')+'</span></button>'
   });
   h+='</div></details>'
  });
@@ -61,13 +71,13 @@ function nav(){
 function home(){
  var c=count();
  var nxt=E.findIndex(function(_,i){return !S.done[i]});
- var h='<section class="hero"><div class="hero-copy"><p class="eyebrow">GXESL208 · SEMESTER 2 · PRACTICAL</p><h2>Learn by <span>building.</span></h2><p>Get hands-on with hardware, Linux, networking, web development and the tools behind modern computing.</p><div class="hero-actions">';
+ var h='<section class="hero"><div class="hero-copy"><p class="eyebrow">SEMESTER 2 · PRACTICAL</p><h2>IT Workshop</h2><p>Get hands-on with hardware, Linux, networking, web development and the tools behind modern computing.</p><div class="hero-actions">';
  h+=nxt>=0?'<button class="btn" data-go="exp-'+(nxt+1)+'">'+(c?"Continue learning":"Start the workshop")+'</button>':'<button class="btn" data-go="marks">View assessment</button>';
  h+='<button class="btn secondary" data-go="marks">Marks &amp; assessment</button></div></div><div class="hero-art" aria-hidden="true"><div class="hero-emblem"><span>&lt;/&gt;</span></div><small>MAKE · TEST · UNDERSTAND</small></div></section>';
- h+='<section class="stats-grid" aria-label="Course progress"><div class="stat-card"><span class="stat-icon">01</span><div><b>'+c+'/'+E.length+'</b><span>Experiments complete</span></div></div><div class="stat-card"><span class="stat-icon">02</span><div><b>'+(c>=10?"Ready":10-c)+'</b><span>'+(c>=10?"Minimum met":"More to meet minimum")+'</span></div></div><div class="stat-card"><span class="stat-icon">03</span><div><b>'+MODS.length+'</b><span>Workshop modules</span></div></div></section>';
+ h+='<section class="stats-grid" aria-label="Course progress"><div class="stat-card"><div><b>'+c+'/'+E.length+'</b><span>Experiments complete</span></div></div><div class="stat-card"><div><b>'+MODS.length+'</b><span>Workshop modules</span></div></div></section>';
  h+='<section class="content-section"><div class="section-heading"><div><h3>Your workshop path</h3><p>Choose a module to jump to its first experiment.</p></div></div><div class="grid">';
  MODS.forEach(function(name,m){var ids=[];E.forEach(function(x,i){if(x.m===m)ids.push(i)});var done=ids.filter(function(i){return S.done[i]}).length;
-  h+='<button class="module-card" data-go="exp-'+(ids[0]+1)+'"><span class="module-card-top"><span>MODULE '+(m+1<10?'0':'')+(m+1)+'</span><span>'+done+' / '+ids.length+'</span></span><h4>'+esc(name)+'</h4><p>'+ids.length+' hands-on '+(ids.length===1?'experiment':'experiments')+'</p><div class="mini-bar"><i style="width:'+(done/ids.length*100)+'%"></i></div></button>'
+  h+='<button class="module-card" data-go="exp-'+(ids[0]+1)+'"'+(isExperimentUnlocked(ids[0])?'':' disabled title="Complete previous experiments to unlock"')+'><span class="module-card-top"><span>MODULE '+(m+1<10?'0':'')+(m+1)+'</span><span>'+done+' / '+ids.length+'</span></span><h4>'+esc(name)+'</h4><p>'+ids.length+' hands-on '+(ids.length===1?'experiment':'experiments')+'</p><div class="mini-bar"><i style="width:'+(done/ids.length*100)+'%"></i></div></button>'
  });
  h+='</div></section><section class="content-section"><div class="section-heading"><div><h3>Course outcomes</h3><p>Track progress against the skills covered in the workshop.</p></div></div><div class="grid">';
  for(var k=1;k<5;k++){var tot=0,dn=0;E.forEach(function(x,i){if(x.co===k){tot++;if(S.done[i])dn++}});
@@ -113,7 +123,7 @@ function exp(n){
  h+='<h4>Short-answer questions</h4><ol class="viva short">'+x.vivaShort.map(function(item){return'<li><b>'+esc(item[0])+'</b><span class="answer">Answer: '+esc(item[1])+'</span></li>'}).join("")+'</ol>';
  h+='<h3>Record notes</h3><textarea id="nt" placeholder="Observations, output, results and conclusion for your lab record">'+esc(S.notes[i]||"")+'</textarea>';
  h+='<p class="row"><button class="btn" id="dn">'+(S.done[i]?"Mark as not complete":"Mark experiment complete")+'</button>'+
- (n>1?'<button class="btn o" data-go="exp-'+(n-1)+'">Previous</button>':'')+(n<E.length?'<button class="btn o" data-go="exp-'+(n+1)+'">Next</button>':'')+'</p>';
+ (n>1?'<button class="btn o" data-go="exp-'+(n-1)+'">Previous</button>':'')+(n<E.length?'<button class="btn o" data-go="exp-'+(n+1)+'"'+(isExperimentUnlocked(i+1)?'':' disabled title="Complete this experiment to unlock the next one"')+'>Next</button>':'')+'</p>';
  return h}
 function marks(){
  var h='<h2>Marks and assessment</h2><p class="mute">Continuous internal evaluation (CIE) and the end semester examination (ESE) are each out of 50 marks. The ESE requires a duly certified record.</p>';
@@ -135,5 +145,13 @@ function marks(){
  return h}
 function render(){
  var k=(location.hash||"#home").slice(1),m=$("main");
+ if(k.indexOf("exp-")===0){
+  var route=/^exp-(\d+)$/.exec(k),index=route?+route[1]-1:-1;
+  if(!route||!isExperimentUnlocked(index)){
+   var next=nextExperimentIndex();
+   k=next<0?"home":"exp-"+(next+1);
+   location.hash="#"+k
+  }
+ }
  if(k==="marks")m.innerHTML=marks();else if(k.indexOf("exp-")===0)m.innerHTML=exp(+k.slice(4));else m.innerHTML=home();
  nav();window.scrollTo(0,0)}

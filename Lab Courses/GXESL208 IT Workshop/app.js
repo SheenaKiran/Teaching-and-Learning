@@ -1,6 +1,10 @@
 document.addEventListener("click",function(e){
  var b=e.target.closest("button");if(!b)return;
- if(b.dataset.go){location.hash=b.dataset.go;return}
+ if(b.dataset.go){
+  var route=/^exp-(\d+)$/.exec(b.dataset.go);
+  if(route&&!isExperimentUnlocked(+route[1]-1))return;
+  location.hash=b.dataset.go;return
+ }
  var k=(location.hash||"").slice(1);
  if(k.indexOf("exp-")!==0&&b.id!=="th")return;
  var i=+k.slice(4)-1;

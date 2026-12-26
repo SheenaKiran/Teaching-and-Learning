@@ -10,7 +10,7 @@ var E=[
 \author{Your Name}
 \begin{document}
 \maketitle
-
+\tableofcontents
 \section{Introduction}
 This report demonstrates common LaTeX features. As explained by
 \cite{lamport1994}, a document can be organized into clear sections.
@@ -55,12 +55,13 @@ See Figure~\ref{fig:example}.
   \caption{Example measurements recorded during the experiment}
   \label{tab:measurements}
   \begin{tabular}{lc}
-    \toprule
+    \hline
     Item & Value \\
-    \midrule
+    \hline
     A & 10 \\
+    \hline
     B & 20 \\
-    \bottomrule
+    \hline
   \end{tabular}
 \end{table}
 See Table~\ref{tab:measurements}.

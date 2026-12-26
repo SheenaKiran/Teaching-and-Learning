@@ -96,10 +96,21 @@ function exp(n){
  var answers=S.vivaAnswers[i]||{},checked=S.vivaChecked[i]===true;
  var h='<div class="chips"><span>Experiment '+n+'</span><span>'+MODS[x.m]+'</span><span>CO'+x.co+'</span></div><h2>'+esc(x.t)+'</h2>';
  h+='<h3>Aim</h3><p>'+esc(x.aim)+'</p>';
+ if(n===1){
+  h+='<h3>LaTeX</h3>';
+  h+='<p>LaTeX is a document-preparation system for producing well-structured reports, articles, equations, figures, tables and references.</p>';
+ }
  h+='<h3>Algorithm</h3><ol>'+x.steps.map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ol>';
  h+='<h3>Program</h3><pre><code>'+(n===15?githubCode(x.code):esc(x.code))+'</code></pre>';
  if(n===13)h+='<p><a class="btn o" href="references.bib" download>Download sample references.bib</a></p>';
  h+='<h3>Output</h3><pre>'+esc(x.output)+'</pre>';
+  if(n===1){
+   h+='<h3>Resources</h3>';
+   h+='<div class="resource-grid">';
+   h+='<a class="card resource-card" href="https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes" target="_blank" rel="noopener"><span class="stat-icon">30</span><span><b>Learn LaTeX in 30 minutes</b><small>Overleaf quick-start guide</small></span></a>';
+   h+='<a class="card resource-card" href="https://www.overleaf.com/learn" target="_blank" rel="noopener"><span class="stat-icon">OL</span><span><b>Learn LaTeX</b><small>Overleaf documentation and guides</small></span></a>';
+   h+='</div>';
+  }
  h+='<h3>Viva questions</h3>';
  h+='<p class="mute">Five random MCQs are shown. Select “New random set” to generate another set.</p>';
  h+='<div class="row viva-heading"><h4>Objective (MCQs)</h4><button class="btn o" data-new-viva="1">New random set</button></div><ol class="viva mcq">'+vivaMcq.map(function(item,j){
